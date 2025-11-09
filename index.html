@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>反射ゲーム</title>
+  <style>
+    #reactionBtn {
+      width: 200px;
+      height: 100px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <h1>反射ゲーム</h1>
+    <button id="reactionBtn">スタート</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let startTime;
+    let waitingForClick = false;
+
+    const button = document.getElementById("reactionBtn");
+    const message = document.getElementById("message");
+
+    button.addEventListener("click", () => {
+      if(!waitingForClick) {
+        button.style.backgroundColor = "red";
+        button.textContent = "待ってて…";
+        message.textContent = "";
+
+        const delay = Math.random() * 2000 + 1000; // 1〜3秒
+        setTimeout(() => {
+          button.style.backgroundColor = "green";
+          button.textContent = "クリック！";
+          startTime = performance.now();
+          waitingForClick = true;
+        }, delay);
+      } else {
+        const reactionTime = (performance.now() - startTime) / 1000; // 秒に変換
+        message.textContent = `反応時間: ${reactionTime.toFixed(2)}秒`;
+        button.textContent = "もう一度";
+        waitingForClick = false;
+      }
+    });
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
